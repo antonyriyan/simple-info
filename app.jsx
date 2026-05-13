@@ -3,8 +3,12 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Header from './components/Header'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
-
+import CountryPage from './pages/CountryPage'
 import './styles/App.css'
+<Route
+  path="/country/:code"
+  element={<CountryPage />}
+/>
 
 function App() {
   return (
