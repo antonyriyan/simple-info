@@ -1,20 +1,58 @@
 import { useState } from 'react'
 import SearchBar from '../components/SearchBar'
+import FilterBar from '../components/FilterBar'
+import CountryCard from '../components/CountryCard'
 
 function Home() {
-  const [query, setQuery] = useState('')
+  const [countries, setCountries] = useState([])
+  const [region, setRegion] = useState('All')
+  const [sortBy, setSortBy] = useState('')
+
+  const displayed = [...countries]
+    .filter(
+      (country) =>
+        region === 'All' || country.region === region
+    )
+    .sort((a, b) => {
+      if (sortBy === 'name') {
+        return a.name.common.localeCompare(
+          b.name.common
+        )
+      }
+
+      if (sortBy === 'population') {
+        return b.population - a.population
+      }
+
+      return 0
+    })
 
   return (
-    <div className="home">
-      <SearchBar
-        query={query}
-        onQueryChange={setQuery}
+    <main>
+      <SearchBar setCountries={setCountries} />
+
+      <FilterBar
+        region={region}
+        onRegionChange={setRegion}
+        sortBy={sortBy}
+        onSortChange={setSortBy}
       />
 
-      <p className="home__placeholder">
-        Start searching to explore countries.
-      </p>
-    </div>
+      {countries.length > 0 ? (
+        <div className="cards-grid">
+          {displayed.map((country) => (
+            <CountryCard
+              key={country.cca3}
+              country={country}
+            />
+          ))}
+        </div>
+      ) : (
+        <p className="placeholder">
+          Search for a country to begin
+        </p>
+      )}
+    </main>
   )
 }
 
